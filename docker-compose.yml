@@ -3,7 +3,7 @@ name: scottsproxy
 services:
   scottsproxy:
     build: .
-    image: scottsproxy:latest
+    image: ghcr.io/scottjg/scottsproxy:latest
     container_name: scottsproxy
     hostname: scottsproxy
     restart: unless-stopped

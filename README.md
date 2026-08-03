@@ -22,11 +22,14 @@ your devices ──(Tailscale serve)──▶ container squid ──▶ public i
 
 ## Quick start
 
+Image: [`ghcr.io/scottjg/scottsproxy`](https://github.com/scottjg/scottsproxy/pkgs/container/scottsproxy)
+(`latest` on `main`; also `v*` release tags after you push a tag).
+
 ```bash
 cp .env.example .env
 # edit .env — set TS_AUTHKEY
 
-docker compose up -d --build
+docker compose up -d
 docker compose logs -f
 ```
 
@@ -37,8 +40,10 @@ docker run --rm -it \
   -e TS_AUTHKEY=tskey-auth-... \
   -e TS_HOSTNAME=scottsproxy \
   -v ts-state:/var/lib/tailscale \
-  scottsproxy
+  ghcr.io/scottjg/scottsproxy:latest
 ```
+
+To build locally instead of pulling: `docker compose up -d --build`.
 
 Look for:
 
