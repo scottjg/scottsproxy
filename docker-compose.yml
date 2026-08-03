@@ -1,0 +1,23 @@
+name: scottsproxy
+
+services:
+  scottsproxy:
+    build: .
+    image: scottsproxy:latest
+    container_name: scottsproxy
+    hostname: scottsproxy
+    restart: unless-stopped
+    environment:
+      # Create a reusable auth key at https://login.tailscale.com/admin/settings/keys
+      # Recommended flags: reusable, ephemeral=false (or true if you want it auto-removed)
+      TS_AUTHKEY: ${TS_AUTHKEY:?set TS_AUTHKEY in .env}
+      TS_HOSTNAME: ${TS_HOSTNAME:-scottsproxy}
+      PROXY_PORT: ${PROXY_PORT:-8888}
+      # Optional extra flags to `tailscale up`
+      TS_UP_ARGS: ${TS_UP_ARGS:-}
+    volumes:
+      # Persist Tailscale node identity across restarts
+      - ts-state:/var/lib/tailscale
+
+volumes:
+  scottsproxy-state:
